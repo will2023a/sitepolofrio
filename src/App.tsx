@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { ArrowRight, Check, ChevronRight, Clock3, MapPin, Menu, Phone, Refrigerator, ShieldCheck, Snowflake, Sparkles, Star, Truck, Wrench, X } from "lucide-react";
 
-const catalogUrl = import.meta.env.VITE_CATALOG_API_URL || "https://polofriorefrigeracao.online/api/public/catalog/polo-frio";
+const catalogUrl = import.meta.env.DEV ? "/catalog-api" : import.meta.env.VITE_CATALOG_API_URL || "https://polofriorefrigeracao.online/api/public/catalog/polo-frio";
 const whatsapp = "https://wa.me/5548988777182?text=Olá!%20Gostaria%20de%20falar%20com%20a%20Polo%20Frio.";
 
 type Product = {
