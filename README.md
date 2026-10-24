@@ -31,6 +31,27 @@ A API principal deve permitir a origem do GitHub Pages com a variável de ambien
 CORS_ORIGINS=https://will2023a.github.io
 ```
 
+## Avaliações do Google
+
+O site consome `GET /api/public/google-reviews`. A chave da Google Places API fica somente na API Polo Frio, nunca no GitHub Pages. Para ativar a rota, configure na VPS:
+
+```dotenv
+GOOGLE_PLACES_API_KEY=sua_chave_restrita
+GOOGLE_PLACES_PLACE_ID=seu_place_id
+```
+
+Restrinja a chave no Google Cloud à **Places API (New)** e ao IP público da VPS. A rota mantém as respostas em cache por 15 minutos e retorna apenas nota, total e comentários necessários ao site.
+
+## Foto da equipe
+
+Adicione o arquivo original da equipe em:
+
+```text
+public/equipe-polo-frio.jpg
+```
+
+Use uma foto horizontal com pelo menos 1200 pixels de largura.
+
 ## Publicação no GitHub Pages
 
 O workflow `.github/workflows/deploy-pages.yml` publica automaticamente todo push para a branch `main`.

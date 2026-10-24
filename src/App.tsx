@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { ArrowRight, Check, ChevronRight, Clock3, MapPin, Menu, Phone, Refrigerator, ShieldCheck, Snowflake, Sparkles, Star, Truck, Wrench, X } from "lucide-react";
 
 const catalogUrl = import.meta.env.DEV ? "/catalog-api" : import.meta.env.VITE_CATALOG_API_URL || "https://polofriorefrigeracao.online/api/public/catalog/polo-frio";
+const reviewsUrl = import.meta.env.DEV ? "/google-reviews-api" : import.meta.env.VITE_GOOGLE_REVIEWS_API_URL || "https://polofriorefrigeracao.online/api/public/google-reviews";
 const whatsapp = "https://wa.me/5548988777182?text=Olá!%20Gostaria%20de%20falar%20com%20a%20Polo%20Frio.";
 
 type Product = {
@@ -17,6 +18,8 @@ type Product = {
 };
 
 type Catalog = { items?: Product[] };
+type GoogleReview = { author: string; rating: number; text: string; publishedAt: string; photoUrl: string | null };
+type GoogleReviews = { rating: number | null; total: number | null; googleMapsUrl: string | null; reviews: GoogleReview[] };
 
 const services = [
   { icon: Wrench, title: "Assistência técnica", text: "Diagnóstico, manutenção e reparos feitos por técnicos especializados." },
@@ -37,6 +40,8 @@ export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [catalog, setCatalog] = useState<Product[]>([]);
   const [catalogStatus, setCatalogStatus] = useState<"loading" | "ready" | "error">("loading");
+  const [googleReviews, setGoogleReviews] = useState<GoogleReviews | null>(null);
+  const [reviewsStatus, setReviewsStatus] = useState<"loading" | "ready" | "error">("loading");
 
   useEffect(() => {
     const controller = new AbortController();
@@ -47,12 +52,21 @@ export default function App() {
     return () => controller.abort();
   }, []);
 
+  useEffect(() => {
+    const controller = new AbortController();
+    fetch(reviewsUrl, { signal: controller.signal })
+      .then(response => response.ok ? response.json() : Promise.reject(new Error("reviews")))
+      .then((data: GoogleReviews) => { setGoogleReviews(data); setReviewsStatus("ready"); })
+      .catch(error => { if (error.name !== "AbortError") setReviewsStatus("error"); });
+    return () => controller.abort();
+  }, []);
+
   return <div className="site">
     <a className="skip-link" href="#conteudo">Pular para o conteúdo</a>
     <header className="header">
       <a className="logo" href="#inicio" aria-label="Polo Frio, início"><span><Snowflake /></span><strong>POLO FRIO<small>REFRIGERAÇÃO</small></strong></a>
       <nav className={menuOpen ? "nav nav-open" : "nav"} aria-label="Navegação principal">
-        {["Início", "Serviços", "Catálogo", "Sobre", "Contato"].map(label => <a key={label} href={`#${label === "Início" ? "inicio" : label.toLowerCase()}`} onClick={() => setMenuOpen(false)}>{label}</a>)}
+        {["Início", "Serviços", "Catálogo", "Equipe", "Avaliações", "Contato"].map(label => <a key={label} href={`#${label === "Início" ? "inicio" : label === "Serviços" ? "serviços" : label === "Catálogo" ? "catálogo" : label === "Avaliações" ? "avaliações" : label === "Equipe" ? "equipe" : "contato"}`} onClick={() => setMenuOpen(false)}>{label}</a>)}
       </nav>
       <a className="header-button" href={whatsapp} target="_blank" rel="noreferrer"><Phone />Falar com técnico</a>
       <button className="menu" type="button" onClick={() => setMenuOpen(!menuOpen)} aria-label="Abrir menu">{menuOpen ? <X /> : <Menu />}</button>
@@ -87,7 +101,34 @@ export default function App() {
         </div>
       </section>
 
-      <section className="section about" id="sobre"><div className="about-art"><Snowflake /><div><strong>Refrigeração com responsabilidade.</strong><span>Palhoça · SC</span></div></div><div className="about-copy"><p className="eyebrow">SOBRE A POLO FRIO</p><h2>Mais tranquilidade para quem depende de refrigeração.</h2><p>Somos uma empresa de Palhoça focada em atendimento confiável, técnica bem executada e comunicação clara em cada serviço.</p><div className="values"><article><ShieldCheck /><span><strong>Qualidade</strong>Serviços bem-feitos, com atenção aos detalhes.</span></article><article><Star /><span><strong>Transparência</strong>Você entende o que precisa antes de decidir.</span></article><article><Clock3 /><span><strong>Compromisso</strong>Respeito ao seu tempo e à sua rotina.</span></article></div></div></section>
+      <section className="section team-mission" id="equipe">
+        <div className="team-photo">
+          <div className="team-photo-fallback"><Snowflake /><strong>Nossa equipe</strong><span>Foto original da Polo Frio</span></div>
+          <img src={`${import.meta.env.BASE_URL}equipe-polo-frio.jpg`} alt="Equipe da Polo Frio Refrigeração" onError={event => event.currentTarget.remove()} />
+        </div>
+        <div className="mission-copy">
+          <p className="eyebrow">NOSSA EQUIPE E PROPÓSITO</p>
+          <h2>Refrigeração com excelência, respeito e compromisso.</h2>
+          <article><h3>Missão</h3><p>Nossa missão é entregar serviços de refrigeração com um atendimento de excelência e qualidade inigualável, garantindo a plena satisfação de nossos clientes e contribuindo para o bem-estar e conforto de suas famílias.</p></article>
+          <article><h3>Visão</h3><p>Buscamos ser reconhecidos como a principal escolha em serviços de refrigeração em Palhoça e região, destacando-nos pelo profissionalismo, confiabilidade e compromisso com a satisfação do cliente.</p></article>
+          <div className="mission-values">
+            <article><ShieldCheck /><div><h3>Qualidade</h3><p>Comprometemo-nos com a excelência em tudo o que fazemos, desde os serviços prestados até o atendimento ao cliente.</p></div></article>
+            <article><Star /><div><h3>Integridade e respeito</h3><p>Agimos com honestidade, transparência e ética. Valorizamos clientes, colaboradores e parceiros em relações de respeito mútuo.</p></div></article>
+            <article><Clock3 /><div><h3>Compromisso</h3><p>Mantemos um compromisso inabalável com a satisfação do cliente, buscando sempre superar suas expectativas.</p></div></article>
+          </div>
+          <p className="priority">Na Polo Frio Refrigeração, sua satisfação é nossa prioridade. Conte conosco para todas as suas necessidades de refrigeração.</p>
+        </div>
+      </section>
+
+      <section className="reviews" id="avaliações">
+        <div className="reviews-heading"><p className="eyebrow">CLIENTES SATISFEITOS</p><h2>A confiança de quem já contou com a Polo Frio.</h2><p>Nota e comentários atualizados diretamente das avaliações do Google.</p></div>
+        {reviewsStatus === "loading" && <div className="review-loading"><div /><div /><div /></div>}
+        {reviewsStatus === "ready" && googleReviews && <>
+          <div className="rating-summary"><div><strong>{googleReviews.rating?.toFixed(1).replace(".", ",") || "–"}</strong><span className="stars">{Array.from({ length: 5 }, (_, index) => <Star key={index} fill={index < Math.round(googleReviews.rating || 0) ? "currentColor" : "none"} />)}</span></div><p><strong>Avaliações do Google</strong><br />{googleReviews.total ? `${googleReviews.total} avaliações` : "Avaliações verificadas"}</p>{googleReviews.googleMapsUrl && <a href={googleReviews.googleMapsUrl} target="_blank" rel="noreferrer">Ver no Google <ArrowRight /></a>}</div>
+          <div className="review-grid">{googleReviews.reviews.map(review => <article className="review-card" key={`${review.author}-${review.text}`}><header>{review.photoUrl ? <img src={review.photoUrl} alt="" /> : <span>{review.author.slice(0, 1)}</span>}<div><strong>{review.author}</strong><small>Google · {review.publishedAt || "Avaliação verificada"}</small></div></header><span className="stars small">{Array.from({ length: 5 }, (_, index) => <Star key={index} fill={index < review.rating ? "currentColor" : "none"} />)}</span><p>{review.text}</p></article>)}</div>
+        </>}
+        {reviewsStatus === "error" && <div className="reviews-unavailable"><Star /><h3>Avaliações em atualização</h3><p>Estamos conectando as avaliações verificadas do Google. Enquanto isso, fale com nossa equipe pelo WhatsApp.</p><a href={whatsapp} target="_blank" rel="noreferrer">Falar com a Polo Frio</a></div>}
+      </section>
 
       <section className="contact" id="contato"><div><p className="eyebrow light">FALE COM A POLO FRIO</p><h2>Seu equipamento precisa de atenção?</h2><p>Envie uma mensagem. Nossa equipe retorna para entender sua necessidade e orientar o próximo passo.</p></div><div><a className="button white" href={whatsapp} target="_blank" rel="noreferrer"><Phone />Chamar no WhatsApp</a><a className="phone" href="tel:+5548988777182">(48) 98877-7182</a></div></section>
     </main>
