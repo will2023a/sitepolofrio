@@ -50,6 +50,7 @@ function ElfsightReviews() {
 
 export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [hasPromoBanner, setHasPromoBanner] = useState(false);
   const [catalog, setCatalog] = useState<Product[]>([]);
   const [catalogStatus, setCatalogStatus] = useState<"loading" | "ready" | "error">("loading");
 
@@ -74,7 +75,9 @@ export default function App() {
     </header>
 
     <main id="conteudo">
-      <section className="hero" id="inicio">
+      <section className={hasPromoBanner ? "hero hero-with-banner" : "hero"} id="inicio">
+        <img className="hero-banner" src={`${import.meta.env.BASE_URL}banner-assistencia.png`} alt="Assistência técnica especializada Polo Frio, com garantia de 3 meses" onLoad={() => setHasPromoBanner(true)} onError={event => event.currentTarget.remove()} />
+        {!hasPromoBanner && <>
         <div className="hero-copy">
           <p className="eyebrow"><Sparkles />ASSISTÊNCIA TÉCNICA ESPECIALIZADA</p>
           <h1>Sua geladeira <em>estragou?</em></h1>
@@ -84,6 +87,7 @@ export default function App() {
           <div className="proof"><span className="proof-icon"><ShieldCheck /></span><p><strong>Equipe técnica pronta para atender</strong><br />Palhoça, São José e região.</p></div>
         </div>
         <div className="hero-art" aria-hidden="true"><div className="orb one" /><div className="orb two" /><div className="cold-card"><Snowflake /><span>Temperatura<br /><strong>sob controle</strong></span></div><div className="fridge"><i /><b><Snowflake /></b></div><div className="tech-card"><Check /><span><strong>Equipe especializada</strong><small>Para cuidar do seu equipamento</small></span></div></div>
+        </>}
       </section>
 
       <section className="trust"><p><Check />Atendimento em Palhoça, São José e região</p><p><Check />Equipe técnica especializada</p><p><Check />Garantia e transparência</p><p><Check />Avaliação rápida no WhatsApp</p></section>
