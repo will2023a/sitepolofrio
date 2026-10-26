@@ -33,14 +33,15 @@ CORS_ORIGINS=https://will2023a.github.io
 
 ## Avaliações do Google
 
-O site consome `GET /api/public/google-reviews`. A chave da Google Places API fica somente na API Polo Frio, nunca no GitHub Pages. Para ativar a rota, configure na VPS:
+O site reutiliza o widget público Elfsight já configurado para a Polo Frio. Ele mantém nota, total e comentários atualizados sem expor uma chave da Google no GitHub Pages.
 
-```dotenv
-GOOGLE_PLACES_API_KEY=sua_chave_restrita
-GOOGLE_PLACES_PLACE_ID=seu_place_id
+O identificador do widget está integrado em `src/App.tsx`:
+
+```text
+bd221d4f-8230-4340-b51b-3b0dbf77f0cf
 ```
 
-Restrinja a chave no Google Cloud à **Places API (New)** e ao IP público da VPS. A rota mantém as respostas em cache por 15 minutos e retorna apenas nota, total e comentários necessários ao site.
+Mantenha a conta/configuração do widget Elfsight ativa para preservar a sincronização.
 
 ## Foto da equipe
 

@@ -12,11 +12,6 @@ export default defineConfig({
         changeOrigin: true,
         rewrite: () => "/api/public/catalog/polo-frio",
       },
-      "/google-reviews-api": {
-        target: "https://polofriorefrigeracao.online",
-        changeOrigin: true,
-        rewrite: () => "/api/public/google-reviews",
-      },
     },
   },
 });

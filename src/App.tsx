@@ -2,7 +2,6 @@ import { useEffect, useState } from "react";
 import { ArrowRight, Check, ChevronRight, Clock3, MapPin, Menu, Phone, Refrigerator, ShieldCheck, Snowflake, Sparkles, Star, Truck, Wrench, X } from "lucide-react";
 
 const catalogUrl = import.meta.env.DEV ? "/catalog-api" : import.meta.env.VITE_CATALOG_API_URL || "https://polofriorefrigeracao.online/api/public/catalog/polo-frio";
-const reviewsUrl = import.meta.env.DEV ? "/google-reviews-api" : import.meta.env.VITE_GOOGLE_REVIEWS_API_URL || "https://polofriorefrigeracao.online/api/public/google-reviews";
 const whatsapp = "https://wa.me/5548988777182?text=Olá!%20Gostaria%20de%20falar%20com%20a%20Polo%20Frio.";
 
 type Product = {
@@ -18,8 +17,6 @@ type Product = {
 };
 
 type Catalog = { items?: Product[] };
-type GoogleReview = { author: string; rating: number; text: string; publishedAt: string; photoUrl: string | null };
-type GoogleReviews = { rating: number | null; total: number | null; googleMapsUrl: string | null; reviews: GoogleReview[] };
 
 const services = [
   { icon: Wrench, title: "Assistência técnica", text: "Diagnóstico, manutenção e reparos feitos por técnicos especializados." },
@@ -36,12 +33,25 @@ function price(value: Product["salePrice"]) {
   return amount && amount > 0 ? new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" }).format(amount) : "Consulte";
 }
 
+function ElfsightReviews() {
+  useEffect(() => {
+    const selector = "script[data-polo-frio-elfsight]";
+    if (document.querySelector(selector)) return;
+    const script = document.createElement("script");
+    script.src = "https://static.elfsight.com/platform/platform.js";
+    script.async = true;
+    script.dataset.poloFrioElfsight = "true";
+    document.body.appendChild(script);
+    return () => script.remove();
+  }, []);
+
+  return <div className="elfsight-widget"><div className="elfsight-app-bd221d4f-8230-4340-b51b-3b0dbf77f0cf" data-elfsight-app-lazy /></div>;
+}
+
 export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [catalog, setCatalog] = useState<Product[]>([]);
   const [catalogStatus, setCatalogStatus] = useState<"loading" | "ready" | "error">("loading");
-  const [googleReviews, setGoogleReviews] = useState<GoogleReviews | null>(null);
-  const [reviewsStatus, setReviewsStatus] = useState<"loading" | "ready" | "error">("loading");
 
   useEffect(() => {
     const controller = new AbortController();
@@ -49,15 +59,6 @@ export default function App() {
       .then(response => response.ok ? response.json() : Promise.reject(new Error("catalog")))
       .then((data: Catalog) => { setCatalog(data.items || []); setCatalogStatus("ready"); })
       .catch(error => { if (error.name !== "AbortError") setCatalogStatus("error"); });
-    return () => controller.abort();
-  }, []);
-
-  useEffect(() => {
-    const controller = new AbortController();
-    fetch(reviewsUrl, { signal: controller.signal })
-      .then(response => response.ok ? response.json() : Promise.reject(new Error("reviews")))
-      .then((data: GoogleReviews) => { setGoogleReviews(data); setReviewsStatus("ready"); })
-      .catch(error => { if (error.name !== "AbortError") setReviewsStatus("error"); });
     return () => controller.abort();
   }, []);
 
@@ -121,13 +122,8 @@ export default function App() {
       </section>
 
       <section className="reviews" id="avaliações">
-        <div className="reviews-heading"><p className="eyebrow">CLIENTES SATISFEITOS</p><h2>A confiança de quem já contou com a Polo Frio.</h2><p>Nota e comentários atualizados diretamente das avaliações do Google.</p></div>
-        {reviewsStatus === "loading" && <div className="review-loading"><div /><div /><div /></div>}
-        {reviewsStatus === "ready" && googleReviews && <>
-          <div className="rating-summary"><div><strong>{googleReviews.rating?.toFixed(1).replace(".", ",") || "–"}</strong><span className="stars">{Array.from({ length: 5 }, (_, index) => <Star key={index} fill={index < Math.round(googleReviews.rating || 0) ? "currentColor" : "none"} />)}</span></div><p><strong>Avaliações do Google</strong><br />{googleReviews.total ? `${googleReviews.total} avaliações` : "Avaliações verificadas"}</p>{googleReviews.googleMapsUrl && <a href={googleReviews.googleMapsUrl} target="_blank" rel="noreferrer">Ver no Google <ArrowRight /></a>}</div>
-          <div className="review-grid">{googleReviews.reviews.map(review => <article className="review-card" key={`${review.author}-${review.text}`}><header>{review.photoUrl ? <img src={review.photoUrl} alt="" /> : <span>{review.author.slice(0, 1)}</span>}<div><strong>{review.author}</strong><small>Google · {review.publishedAt || "Avaliação verificada"}</small></div></header><span className="stars small">{Array.from({ length: 5 }, (_, index) => <Star key={index} fill={index < review.rating ? "currentColor" : "none"} />)}</span><p>{review.text}</p></article>)}</div>
-        </>}
-        {reviewsStatus === "error" && <div className="reviews-unavailable"><Star /><h3>Avaliações em atualização</h3><p>Estamos conectando as avaliações verificadas do Google. Enquanto isso, fale com nossa equipe pelo WhatsApp.</p><a href={whatsapp} target="_blank" rel="noreferrer">Falar com a Polo Frio</a></div>}
+        <div className="reviews-heading"><p className="eyebrow">CLIENTES SATISFEITOS</p><h2>A confiança de quem já contou com a Polo Frio.</h2><p>Avaliações atualizadas automaticamente pelo Google Reviews Widget.</p></div>
+        <ElfsightReviews />
       </section>
 
       <section className="contact" id="contato"><div><p className="eyebrow light">FALE COM A POLO FRIO</p><h2>Seu equipamento precisa de atenção?</h2><p>Envie uma mensagem. Nossa equipe retorna para entender sua necessidade e orientar o próximo passo.</p></div><div><a className="button white" href={whatsapp} target="_blank" rel="noreferrer"><Phone />Chamar no WhatsApp</a><a className="phone" href="tel:+5548988777182">(48) 98877-7182</a></div></section>
