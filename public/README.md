@@ -17,3 +17,13 @@ banner-assistencia.png
 ```
 
 O React exibe o banner inteiro no topo assim que esse arquivo existir. Sem ele, usa o hero moderno criado em CSS como fallback.
+
+## Foto das geladeiras do banner
+
+Adicione a imagem PNG transparente das três geladeiras enviada no chat com o nome:
+
+```text
+geladeiras-banner.png
+```
+
+O hero a posiciona automaticamente à direita e mantém a mensagem, o selo de garantia e os botões como HTML responsivo.

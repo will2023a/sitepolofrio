@@ -86,7 +86,7 @@ export default function App() {
           <div className="actions"><a className="button primary" href={whatsapp} target="_blank" rel="noreferrer">Chamar no WhatsApp <ArrowRight /></a><a className="button outline" href="#serviços">Conhecer serviços <ChevronRight /></a></div>
           <div className="proof"><span className="proof-icon"><ShieldCheck /></span><p><strong>Equipe técnica pronta para atender</strong><br />Palhoça, São José e região.</p></div>
         </div>
-        <div className="hero-art" aria-hidden="true"><div className="orb one" /><div className="orb two" /><div className="cold-card"><Snowflake /><span>Temperatura<br /><strong>sob controle</strong></span></div><div className="fridge"><i /><b><Snowflake /></b></div><div className="tech-card"><Check /><span><strong>Equipe especializada</strong><small>Para cuidar do seu equipamento</small></span></div></div>
+        <div className="hero-art" aria-hidden="true"><div className="orb one" /><div className="orb two" /><div className="cold-card"><Snowflake /><span>Atendimento<br /><strong>especializado</strong></span></div><img className="hero-appliance-image" src={`${import.meta.env.BASE_URL}geladeiras-banner.png`} alt="" onError={event => event.currentTarget.remove()} /><div className="guarantee-badge"><small>QUALIDADE E EXCELÊNCIA</small><strong>3</strong><span>MESES</span><b>GARANTIA</b></div><div className="tech-card"><Check /><span><strong>Equipe especializada</strong><small>Para cuidar do seu equipamento</small></span></div></div>
         </>}
       </section>
 
