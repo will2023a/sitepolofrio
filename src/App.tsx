@@ -76,11 +76,12 @@ export default function App() {
     <main id="conteudo">
       <section className="hero" id="inicio">
         <div className="hero-copy">
-          <p className="eyebrow"><Sparkles />REFRIGERAÇÃO QUE RESOLVE</p>
-          <h1>Cuidamos do frio que move a sua <em>rotina.</em></h1>
-          <p>Assistência técnica, equipamentos revisados e atendimento próximo para deixar tudo funcionando do jeito certo.</p>
-          <div className="actions"><a className="button primary" href={whatsapp} target="_blank" rel="noreferrer">Solicitar atendimento <ArrowRight /></a><a className="button outline" href="#catalogo">Ver catálogo <ChevronRight /></a></div>
-          <div className="proof"><span className="proof-icon"><ShieldCheck /></span><p><strong>Atendimento humano e especializado</strong><br />Palhoça, São José e região.</p></div>
+          <p className="eyebrow"><Sparkles />ASSISTÊNCIA TÉCNICA ESPECIALIZADA</p>
+          <h1>Sua geladeira <em>estragou?</em></h1>
+          <p>A Polo Frio Refrigeração oferece eficiência, qualidade e garantia para colocar sua rotina de volta no lugar.</p>
+          <div className="hero-benefits"><span><Check />Diagnóstico profissional</span><span><ShieldCheck />Garantia de 3 meses</span></div>
+          <div className="actions"><a className="button primary" href={whatsapp} target="_blank" rel="noreferrer">Chamar no WhatsApp <ArrowRight /></a><a className="button outline" href="#serviços">Conhecer serviços <ChevronRight /></a></div>
+          <div className="proof"><span className="proof-icon"><ShieldCheck /></span><p><strong>Equipe técnica pronta para atender</strong><br />Palhoça, São José e região.</p></div>
         </div>
         <div className="hero-art" aria-hidden="true"><div className="orb one" /><div className="orb two" /><div className="cold-card"><Snowflake /><span>Temperatura<br /><strong>sob controle</strong></span></div><div className="fridge"><i /><b><Snowflake /></b></div><div className="tech-card"><Check /><span><strong>Equipe especializada</strong><small>Para cuidar do seu equipamento</small></span></div></div>
       </section>
