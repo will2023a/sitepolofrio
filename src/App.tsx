@@ -50,7 +50,6 @@ function ElfsightReviews() {
 
 export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [hasPromoBanner, setHasPromoBanner] = useState(false);
   const [catalog, setCatalog] = useState<Product[]>([]);
   const [catalogStatus, setCatalogStatus] = useState<"loading" | "ready" | "error">("loading");
 
@@ -66,7 +65,7 @@ export default function App() {
   return <div className="site">
     <a className="skip-link" href="#conteudo">Pular para o conteúdo</a>
     <header className="header">
-      <a className="logo" href="#inicio" aria-label="Polo Frio, início"><span><Snowflake /></span><strong>POLO FRIO<small>REFRIGERAÇÃO</small></strong></a>
+      <a className="logo" href="#inicio" aria-label="Polo Frio, início"><span className="logo-mark"><img src={`${import.meta.env.BASE_URL}polo-frio-app-icon-192.png`} alt="" /></span><strong>POLO FRIO<small>REFRIGERAÇÃO</small></strong></a>
       <nav className={menuOpen ? "nav nav-open" : "nav"} aria-label="Navegação principal">
         {["Início", "Serviços", "Catálogo", "Equipe", "Avaliações", "Contato"].map(label => <a key={label} href={`#${label === "Início" ? "inicio" : label === "Serviços" ? "serviços" : label === "Catálogo" ? "catálogo" : label === "Avaliações" ? "avaliações" : label === "Equipe" ? "equipe" : "contato"}`} onClick={() => setMenuOpen(false)}>{label}</a>)}
       </nav>
@@ -75,9 +74,7 @@ export default function App() {
     </header>
 
     <main id="conteudo">
-      <section className={hasPromoBanner ? "hero hero-with-banner" : "hero"} id="inicio">
-        <img className="hero-banner" src={`${import.meta.env.BASE_URL}banner-assistencia.png`} alt="Assistência técnica especializada Polo Frio, com garantia de 3 meses" onLoad={() => setHasPromoBanner(true)} onError={event => event.currentTarget.remove()} />
-        {!hasPromoBanner && <>
+      <section className="hero" id="inicio">
         <div className="hero-copy">
           <p className="eyebrow"><Sparkles />ASSISTÊNCIA TÉCNICA ESPECIALIZADA</p>
           <h1>Sua geladeira <em>estragou?</em></h1>
@@ -86,8 +83,34 @@ export default function App() {
           <div className="actions"><a className="button primary" href={whatsapp} target="_blank" rel="noreferrer">Chamar no WhatsApp <ArrowRight /></a><a className="button outline" href="#serviços">Conhecer serviços <ChevronRight /></a></div>
           <div className="proof"><span className="proof-icon"><ShieldCheck /></span><p><strong>Equipe técnica pronta para atender</strong><br />Palhoça, São José e região.</p></div>
         </div>
-        <div className="hero-art" aria-hidden="true"><div className="orb one" /><div className="orb two" /><div className="cold-card"><Snowflake /><span>Atendimento<br /><strong>especializado</strong></span></div><img className="hero-appliance-image" src={`${import.meta.env.BASE_URL}geladeiras-banner.png`} alt="" onError={event => event.currentTarget.remove()} /><div className="guarantee-badge"><small>QUALIDADE E EXCELÊNCIA</small><strong>3</strong><span>MESES</span><b>GARANTIA</b></div><div className="tech-card"><Check /><span><strong>Equipe especializada</strong><small>Para cuidar do seu equipamento</small></span></div></div>
-        </>}
+        <div className="hero-art" aria-hidden="true">
+          <video autoPlay className="hero-background-video" loop muted playsInline preload="metadata">
+            <source src={`${import.meta.env.BASE_URL}hero-geladeiras.mp4`} type="video/mp4" />
+          </video>
+          <div className="hero-video-overlay" />
+          <div className="cold-card"><Snowflake /><span>Atendimento<br /><strong>especializado</strong></span></div>
+          <img className="hero-appliance-image" src={`${import.meta.env.BASE_URL}geladeiras-banner.png`} alt="" />
+          <div className="guarantee-badge">
+            <svg width="210" height="240" viewBox="0 0 200 230" role="img" aria-label="3 meses de garantia">
+              <defs>
+                <linearGradient id="guarantee-gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#ffe9a3" /><stop offset="0.5" stopColor="#ffc233" /><stop offset="1" stopColor="#d98f08" /></linearGradient>
+                <path id="guarantee-arc-top" d="M 37,100 A 63,63 0 1,1 163,100" />
+                <path id="guarantee-arc-bottom" d="M 28,100 A 72,72 0 0,0 172,100" />
+              </defs>
+              <polygon points="62,150 104,160 88,226 66,208 40,218" fill="#d98f08" />
+              <polygon points="138,150 96,160 112,226 134,208 160,218" fill="#ffc233" />
+              <polygon points="194,100 185.7,107.5 192.6,116.3 183.1,122.3 188.3,132.1 177.9,136.3 181.4,147 170.4,149.3 172,160.4 160.8,160.8 160.4,172 149.3,170.4 147,181.4 136.3,177.9 132.1,188.3 122.3,183.1 116.3,192.6 107.5,185.7 100,194 92.5,185.7 83.7,192.6 77.7,183.1 67.9,188.3 63.7,177.9 53,181.4 50.7,170.4 39.6,172 39.2,160.8 28,160.4 29.6,149.3 18.6,147 22.1,136.3 11.7,132.1 16.9,122.3 7.4,116.3 14.3,107.5 6,100 14.3,92.5 7.4,83.7 16.9,77.7 11.7,67.9 22.1,63.7 18.6,53 29.6,50.7 28,39.6 39.2,39.2 39.6,28 50.7,29.6 53,18.6 63.7,22.1 67.9,11.7 77.7,16.9 83.7,7.4 92.5,14.3 100,6 107.5,14.3 116.3,7.4 122.3,16.9 132.1,11.7 136.3,22.1 147,18.6 149.3,29.6 160.4,28 160.8,39.2 172,39.6 170.4,50.7 181.4,53 177.9,63.7 188.3,67.9 183.1,77.7 192.6,83.7 185.7,92.5" fill="url(#guarantee-gold)" />
+              <circle cx="100" cy="100" r="78" fill="none" stroke="#0b2f5e" strokeWidth="2" />
+              <circle cx="100" cy="100" r="56" fill="#0b2f5e" />
+              <circle cx="100" cy="100" r="52" fill="none" stroke="#ffc233" strokeWidth="1.5" />
+              <text fontFamily="Barlow, Arial, sans-serif" fontWeight="700" fontSize="12.5" letterSpacing="1.5" fill="#0b2f5e"><textPath href="#guarantee-arc-top" startOffset="50%" textAnchor="middle">QUALIDADE E EXCELÊNCIA</textPath></text>
+              <text fontFamily="Barlow, Arial, sans-serif" fontWeight="700" fontSize="15" letterSpacing="3" fill="#0b2f5e"><textPath href="#guarantee-arc-bottom" startOffset="50%" textAnchor="middle">GARANTIA</textPath></text>
+              <text x="100" y="112" textAnchor="middle" fontFamily="Barlow Condensed, Impact, sans-serif" fontStyle="italic" fontWeight="800" fontSize="68" fill="#ffc233">3</text>
+              <text x="100" y="136" textAnchor="middle" fontFamily="Barlow, Arial, sans-serif" fontWeight="700" fontSize="17" letterSpacing="2" fill="#ffffff">MESES</text>
+            </svg>
+          </div>
+          <div className="tech-card"><Check /><span><strong>Equipe especializada</strong><small>Para cuidar do seu equipamento</small></span></div>
+        </div>
       </section>
 
       <section className="trust"><p><Check />Atendimento em Palhoça, São José e região</p><p><Check />Equipe técnica especializada</p><p><Check />Garantia e transparência</p><p><Check />Avaliação rápida no WhatsApp</p></section>
@@ -109,8 +132,7 @@ export default function App() {
 
       <section className="section team-mission" id="equipe">
         <div className="team-photo">
-          <div className="team-photo-fallback"><Snowflake /><strong>Nossa equipe</strong><span>Foto original da Polo Frio</span></div>
-          <img src={`${import.meta.env.BASE_URL}equipe-polo-frio.jpg`} alt="Equipe da Polo Frio Refrigeração" onError={event => event.currentTarget.remove()} />
+          <img src={`${import.meta.env.BASE_URL}equipe-polo-frio.webp`} alt="Equipe da Polo Frio Refrigeração" />
         </div>
         <div className="mission-copy">
           <p className="eyebrow">NOSSA EQUIPE E PROPÓSITO</p>
@@ -129,6 +151,16 @@ export default function App() {
       <section className="reviews" id="avaliações">
         <div className="reviews-heading"><p className="eyebrow">CLIENTES SATISFEITOS</p><h2>A confiança de quem já contou com a Polo Frio.</h2><p>Avaliações atualizadas automaticamente pelo Google Reviews Widget.</p></div>
         <ElfsightReviews />
+      </section>
+
+      <section className="location-section" aria-labelledby="location-heading">
+        <div className="location-copy">
+          <p className="eyebrow">ONDE ESTAMOS</p>
+          <h2 id="location-heading">Venha nos visitar.</h2>
+          <p>Estamos em Palhoça, com atendimento para São José e toda a região. Use o mapa para traçar sua rota até a Polo Frio.</p>
+          <a className="location-address" href="https://www.google.com/maps/search/?api=1&query=Rua%20Jos%C3%A9%20Onofre%20Pereira%2C%20815%2C%20Bela%20Vista%2C%20Palho%C3%A7a%20-%20SC" target="_blank" rel="noreferrer"><MapPin /><span>Rua José Onofre Pereira, 815<br />Bela Vista, Palhoça · SC</span><ArrowRight /></a>
+        </div>
+        <div className="map-container"><iframe title="Localização da Polo Frio Refrigeração" src="https://www.google.com/maps?q=Rua%20Jos%C3%A9%20Onofre%20Pereira%2C%20815%2C%20Bela%20Vista%2C%20Palho%C3%A7a%20-%20SC&output=embed" loading="lazy" referrerPolicy="no-referrer-when-downgrade" /></div>
       </section>
 
       <section className="contact" id="contato"><div><p className="eyebrow light">FALE COM A POLO FRIO</p><h2>Seu equipamento precisa de atenção?</h2><p>Envie uma mensagem. Nossa equipe retorna para entender sua necessidade e orientar o próximo passo.</p></div><div><a className="button white" href={whatsapp} target="_blank" rel="noreferrer"><Phone />Chamar no WhatsApp</a><a className="phone" href="tel:+5548988777182">(48) 98877-7182</a></div></section>
